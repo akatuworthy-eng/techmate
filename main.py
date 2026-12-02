@@ -5,7 +5,7 @@ TechMate — AI-powered tech services & IT-support app.
 import os
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, constr
 
 app = FastAPI(title="TechMate", description="AI-powered tech services & IT support")
 
@@ -190,7 +190,7 @@ def llm_respond(issue: str) -> str | None:
 
 
 class HelpRequest(BaseModel):
-    issue: str
+    issue: constr(strip_whitespace=True, min_length=3, max_length=2000)
 
 
 # ---------------------------------------------------------------------------
