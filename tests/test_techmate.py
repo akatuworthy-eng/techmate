@@ -69,3 +69,18 @@ def test_help_issue_specific_reply():
         data = resp.json()
         # Category text must reference the matching service area
         assert any(expected_substr in kw for kw in data["category"].lower().split())
+
+
+def test_help_rejects_blank_issue():
+    resp = client.post("/help", json={"issue": "   "})
+    assert resp.status_code == 422
+
+
+def test_help_rejects_issue_that_is_too_short():
+    resp = client.post("/help", json={"issue": "ok"})
+    assert resp.status_code == 422
+
+
+def test_help_rejects_issue_over_2000_characters():
+    resp = client.post("/help", json={"issue": "x" * 2001})
+    assert resp.status_code == 422
